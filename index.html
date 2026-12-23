@@ -1,41 +1,745 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shikombiso's Portfolio</title>
-</head>
-<body>
-    <header>
-        <h1> Welcome to Shikombiso's Portfolio</h1>
-    </header>
-    <nav>
-        <ul>
-            <li> <a href="#" > Home</a></li>
-            <li> <a href="#" > Projects</a></li>
-            <li> <a href="#" > Contacts</a></li>
-        </ul>
-    </nav>
-    <main>
-        <section>
-            <h2>About Me</h2>
-            <p> My name is Shikombiso Mashele, coming to Wits I was not able to code and had zero knowledge in Computer Sciences. During the first weeks I was very confused, had no friends because of being an introvert and very lost for most classes. Right now, I do have a few friends, and I was able to make remarkable memories with them. I am able to code in Python, C++, Java , SQL and a bit of Mathematica. A lot of people told me that third year is hard so I am kind of scared. Hop-efully I will make most out of this year and learn new skills and get over some of my fears</p>
-        </section>
-        
-        <article>
-            <h3>Latest Project</h3>
-            <p>I was working on a project management app that is able to:Have a drill-down view where the CEO is able to overview the tasks and projects that are being done in the company,
-                Have different charts like the Ganhtt chart to track the amount of work done vs the deadline of the project,
-                Be able to have many users and classify them based on their role in the company. It was a very difficult project, and I am not finished with it</p>
 
-                
+    <meta name="description" content="Portfolio of Shikombiso Mashele, Computer Science and Applied Mathematics graduate from the University of the Witwatersrand.">
+    <meta name="author" content="Shikombiso Mashele">
+
+    <title>Shikombiso Mashele | Developer & Big Data Analytics Enthusiast</title>
+
+    <style>
+        /* =========================
+           GENERAL STYLES
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --background: #0b0b12;
+            --surface: #14141f;
+            --surface-light: #1d1d2b;
+            --primary: #a78bfa;
+            --primary-light: #c4b5fd;
+            --text: #f5f3ff;
+            --muted: #aaa6bd;
+            --border: #292638;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 11, 18, 0.95);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-intro {
+            color: var(--primary);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: #171124;
+        }
+
+        .button-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .button-secondary {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .button-secondary:hover {
+            background: var(--primary);
+            color: #171124;
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================== */
+
+        .about {
+            background: var(--surface);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .education-card {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .education-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        /* =========================
+           SKILLS SECTION
+        ========================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            color: var(--muted);
+        }
+
+        .skill-card li {
+            margin-bottom: 8px;
+        }
+
+        /* =========================
+           PROJECTS SECTION
+        ========================== */
+
+        .projects {
+            background: var(--surface);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 10px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            background: var(--surface-light);
+            color: var(--primary-light);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           EXPERIENCE SECTION
+        ========================== */
+
+        .experience-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .experience-card h3 {
+            color: var(--primary);
+        }
+
+        .experience-card p {
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        /* =========================
+           CONTACT SECTION
+        ========================== */
+
+        .contact {
+            background: var(--surface);
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 12px;
+                font-size: 0.85rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">SM.</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-        </article>
-        
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero container" id="home">
+            <div class="hero-content">
+
+                <p class="hero-intro">HELLO, I'M SHIKOMBO</p>
+
+                <h1>
+                    Building solutions through
+                    <span>technology and mathematics.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I am a Computer Science and Applied Mathematics graduate
+                    from the University of the Witwatersrand, with a distinction.
+                    I enjoy solving problems, developing software and exploring
+                    the possibilities of data and technology.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="button button-primary">
+                        Explore My Work
+                    </a>
+
+                    <a href="#contact" class="button button-secondary">
+                        Get In Touch
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about section" id="about">
+            <div class="container">
+
+                <h2 class="section-title">About <span>Me</span></h2>
+
+                <div class="about-content">
+
+                    <div class="about-text">
+
+                        <p>
+                            My journey into Computer Science began at the
+                            University of the Witwatersrand. I entered
+                            university with little programming experience,
+                            but curiosity and a willingness to learn gradually
+                            developed into a strong interest in computing,
+                            mathematics and problem-solving.
+                        </p>
+
+                        <p>
+                            Throughout my degree, I developed a foundation
+                            in programming, algorithms, mathematical modelling,
+                            numerical methods and software development.
+                            I particularly enjoy understanding how complex
+                            problems can be broken down and solved systematically.
+                        </p>
+
+                        <p>
+                            I am interested in Big Data Analytics and the
+                            intersection of mathematics, programming and data.
+                            I am continuing to develop my skills in Python
+                            and explore how data can be used to solve
+                            meaningful real-world problems.
+                        </p>
+
+                        <p>
+                            Beyond academics, I have enjoyed supporting
+                            other students through university tutoring.
+                            Teaching has strengthened my communication,
+                            collaboration and problem-solving abilities.
+                        </p>
+
+                    </div>
+
+                    <div class="education-card">
+
+                        <h3>Education</h3>
+
+                        <p><strong>University of the Witwatersrand</strong></p>
+
+                        <p>
+                            BSc Computer Science and Applied Mathematics
+                        </p>
+
+                        <p>2024 – 2026</p>
+
+                        <p><strong>Achievement:</strong> Graduated with distinction</p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="container">
+
+                <h2 class="section-title">Technical <span>Skills</span></h2>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <h3>Programming</h3>
+                        <ul>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>C / C++</li>
+                            <li>JavaScript</li>
+                            <li>SQL</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Mathematics & Computing</h3>
+                        <ul>
+                            <li>Algorithms and Data Structures</li>
+                            <li>Mathematical Modelling</li>
+                            <li>Numerical Computing</li>
+                            <li>Statistical Analysis</li>
+                            <li>Problem Solving</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Tools & Technologies</h3>
+                        <ul>
+                            <li>Git and GitHub</li>
+                            <li>Linux</li>
+                            <li>React</li>
+                            <li>Supabase</li>
+                            <li>VS Code</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects section" id="projects">
+            <div class="container">
+
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+
+                        <h3>Campus Marketplace</h3>
+
+                        <p>
+                            A full-stack marketplace application designed
+                            for university students to buy, sell and exchange
+                            items within their campus community. The application
+                            includes user authentication, database integration
+                            and transaction-related functionality.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>JavaScript</span>
+                            <span>Supabase</span>
+                        </div>
+
+                        <a
+                            href="https://github.com/shikombiso2/campus-marketplace"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link">
+                            View on GitHub →
+                        </a>
+
+                    </article>
+
+                    <article class="project-card">
+
+                        <h3>Project Management Application</h3>
+
+                        <p>
+                            An application under development to help
+                            organisations manage projects, monitor tasks
+                            and track progress. The planned functionality
+                            includes role-based access, project dashboards
+                            and Gantt chart visualisations.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Software Development</span>
+                            <span>Project Management</span>
+                            <span>Data Visualisation</span>
+                        </div>
+
+                        <span class="project-link">
+                            Currently in development
+                        </span>
+
+                    </article>
+
+                    <article class="project-card">
+
+                        <h3>Phanda</h3>
+
+                        <p>
+                            A software development project. More details
+                            about its purpose, implementation and
+                            technologies will be added as the project
+                            documentation is finalised.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Software Development</span>
+                        </div>
+
+                        <a
+                            href="https://github.com/shikombiso2/Phanda"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link">
+                            View on GitHub →
+                        </a>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience">
+            <div class="container">
+
+                <h2 class="section-title">Experience & <span>Leadership</span></h2>
+
+                <div class="experience-card">
+
+                    <h3>Wits-Appointed Undergraduate Tutor</h3>
+
+                    <p><strong>University of the Witwatersrand | 2025 – 2026</strong></p>
+
+                    <p>
+                        Supported undergraduate students in Computational
+                        and Applied Mathematics, Analysis of Algorithms
+                        and Computer Networks through tutorials,
+                        problem-solving sessions and academic guidance.
+                    </p>
+
+                    <p>
+                        Developed communication, teaching and analytical
+                        skills while helping students understand challenging
+                        technical and mathematical concepts.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact section" id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Let's <span>Connect</span></h2>
+
+                <p>
+                    I am always interested in connecting with people,
+                    exploring opportunities and working on meaningful
+                    technology projects.
+                </p>
+
+                <div class="contact-links">
+
+                    <a href="mailto:jessicamashele69@gmail.com">
+                        Email
+                    </a>
+
+                    <a
+                        href="https://github.com/shikombiso2"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/jessica-mashele-52a808380/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
     </main>
-    
+
+    <!-- FOOTER -->
     <footer>
-        &copy; 2026 2888329 | Built with Semantic HTML
+        <p>&copy; 2026 Shikombiso Mashele. Built with HTML and CSS.</p>
     </footer>
+
 </body>
 </html>
